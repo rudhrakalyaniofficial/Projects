@@ -1,0 +1,310 @@
+import React, { useState } from 'react';
+import { ChevronRight, ChevronLeft, Home, HelpCircle } from 'lucide-react';
+
+export default function DigitalLiteracyApp() {
+  const [currentScreen, setCurrentScreen] = useState('home');
+  const [currentStep, setCurrentStep] = useState(0);
+
+  // Tutorial content for all three modules
+  const tutorials = {
+    videocall: {
+      title: 'How to Make a Video Call',
+      icon: '📱',
+      steps: [
+        {
+          step: 1,
+          heading: 'Open WhatsApp or Google Meet',
+          content: 'Find the app on your phone or computer. Tap the icon to open it.',
+          visual: '📲'
+        },
+        {
+          step: 2,
+          heading: 'Find Your Contact',
+          content: 'Look for the person you want to call. You can search their name or scroll through your list.',
+          visual: '👤'
+        },
+        {
+          step: 3,
+          heading: 'Tap the Video Call Button',
+          content: 'Look for the video camera icon next to the person\'s name. Tap it to start the call.',
+          visual: '📹'
+        },
+        {
+          step: 4,
+          heading: 'Wait for Them to Answer',
+          content: 'The phone will ring. Wait for the other person to pick up. You\'ll see their face on your screen.',
+          visual: '✅'
+        },
+        {
+          step: 5,
+          heading: 'End the Call',
+          content: 'When done, tap the red phone icon with an X to hang up.',
+          visual: '📞'
+        }
+      ]
+    },
+    scamsafety: {
+      title: 'How to Spot Scams & Stay Safe',
+      icon: '🛡️',
+      steps: [
+        {
+          step: 1,
+          heading: 'Watch Out for Unknown Numbers',
+          content: 'If someone calls from a number you don\'t recognize, be careful. Don\'t give personal information right away.',
+          visual: '❓'
+        },
+        {
+          step: 2,
+          heading: 'Red Flag: Money or Password Requests',
+          content: 'Legitimate companies (banks, government) NEVER ask for your password, PIN, or money over the phone or text.',
+          visual: '🚨'
+        },
+        {
+          step: 3,
+          heading: 'Red Flag: Urgent or Threatening Messages',
+          content: 'Scammers create panic: "Your account will be closed!" or "Urgent action needed!" Real companies give you time.',
+          visual: '⚠️'
+        },
+        {
+          step: 4,
+          heading: 'Red Flag: Strange Links',
+          content: 'Don\'t click links in text messages from unknown senders. These can steal your information.',
+          visual: '🔗'
+        },
+        {
+          step: 5,
+          heading: 'What to Do',
+          content: 'Hang up. Call your bank or service provider directly using the number on your bill (not a number from the message).',
+          visual: '✋'
+        }
+      ]
+    },
+    electricity: {
+      title: 'How to Pay Your Electricity Bill Online',
+      icon: '💡',
+      steps: [
+        {
+          step: 1,
+          heading: 'Go to Your Electricity Company\'s Website',
+          content: 'Open a web browser. Search for your electricity company (e.g., "Kerala electricity bill online").',
+          visual: '🌐'
+        },
+        {
+          step: 2,
+          heading: 'Find "Pay Bill" or "Login"',
+          content: 'Look for a button that says "Pay Bill," "Login," or "My Account." Tap it.',
+          visual: '🔑'
+        },
+        {
+          step: 3,
+          heading: 'Enter Your Account Number',
+          content: 'Your account number is on your electricity bill. It\'s usually a 10-12 digit number. Type it in.',
+          visual: '🔢'
+        },
+        {
+          step: 4,
+          heading: 'Enter Your Amount Due',
+          content: 'The website will show how much you owe. Type that amount (or copy-paste it from your bill).',
+          visual: '💰'
+        },
+        {
+          step: 5,
+          heading: 'Choose Payment Method',
+          content: 'Select how you want to pay: UPI, debit card, net banking, or wallet. Follow the prompts to complete payment.',
+          visual: '💳'
+        },
+        {
+          step: 6,
+          heading: 'Confirm Payment',
+          content: 'You\'ll get a confirmation message. Take a screenshot or photo as proof. Keep your receipt safe.',
+          visual: '✅'
+        }
+      ]
+    }
+  };
+
+  const renderHomeScreen = () => (
+    <div className="min-h-screen p-6">
+      <div className="max-w-md mx-auto">
+        {/* Header */}
+        <div className="text-center mb-12 mt-8">
+          <h1 className="text-4xl font-bold text-white mb-2">Digital Tutor</h1>
+          <p className="text-gray-300 text-lg">Learn at Your Own Pace</p>
+        </div>
+
+        {/* Tutorial Cards */}
+        <div className="space-y-4">
+          {/* Video Call Tutorial */}
+          <button
+            onClick={() => {
+              setCurrentScreen('videocall');
+              setCurrentStep(0);
+            }}
+            className="w-full bg-gray-800 bg-opacity-90 backdrop-blur-sm rounded-xl shadow-lg p-6 text-left hover:shadow-2xl hover:bg-opacity-100 transition-all border-l-4 border-blue-500"
+          >
+            <div className="text-5xl mb-3">📱</div>
+            <h2 className="text-2xl font-bold text-white mb-2">Video Calls</h2>
+            <p className="text-gray-300">Learn to call friends & family</p>
+          </button>
+
+          {/* Scam Safety Tutorial */}
+          <button
+            onClick={() => {
+              setCurrentScreen('scamsafety');
+              setCurrentStep(0);
+            }}
+            className="w-full bg-gray-800 bg-opacity-90 backdrop-blur-sm rounded-xl shadow-lg p-6 text-left hover:shadow-2xl hover:bg-opacity-100 transition-all border-l-4 border-red-500"
+          >
+            <div className="text-5xl mb-3">🛡️</div>
+            <h2 className="text-2xl font-bold text-white mb-2">Stay Safe Online</h2>
+            <p className="text-gray-300">Identify scams & protect yourself</p>
+          </button>
+
+          {/* Electricity Bill Tutorial */}
+          <button
+            onClick={() => {
+              setCurrentScreen('electricity');
+              setCurrentStep(0);
+            }}
+            className="w-full bg-gray-800 bg-opacity-90 backdrop-blur-sm rounded-xl shadow-lg p-6 text-left hover:shadow-2xl hover:bg-opacity-100 transition-all border-l-4 border-yellow-500"
+          >
+            <div className="text-5xl mb-3">💡</div>
+            <h2 className="text-2xl font-bold text-white mb-2">Pay Bills Online</h2>
+            <p className="text-gray-300">Manage electricity bills easily</p>
+          </button>
+        </div>
+
+        {/* Footer Info */}
+        <div className="mt-12 bg-blue-900 bg-opacity-50 backdrop-blur-sm rounded-lg p-4 text-center border border-blue-400">
+          <p className="text-gray-200 text-sm">
+            Each tutorial takes 5-10 minutes. Go at your own pace!
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+
+  const renderTutorialScreen = (tutorialKey) => {
+    const tutorial = tutorials[tutorialKey];
+    const step = tutorial.steps[currentStep];
+
+    return (
+      <div className="min-h-screen p-4">
+        <div className="max-w-md mx-auto">
+          {/* Header */}
+          <div className="flex items-center justify-between mb-6 mt-4">
+            <button
+              onClick={() => {
+                setCurrentScreen('home');
+                setCurrentStep(0);
+              }}
+              className="p-2 hover:bg-gray-700 hover:bg-opacity-50 rounded-lg transition backdrop-blur-sm"
+            >
+              <ChevronLeft size={28} className="text-gray-200" />
+            </button>
+            <h1 className="text-2xl font-bold text-white">{tutorial.title}</h1>
+            <div className="w-10"></div>
+          </div>
+
+          {/* Progress Bar */}
+          <div className="w-full bg-gray-700 bg-opacity-50 backdrop-blur-sm rounded-full h-3 mb-6 overflow-hidden">
+            <div
+              className="bg-green-500 h-full transition-all duration-300"
+              style={{ width: `${((currentStep + 1) / tutorial.steps.length) * 100}%` }}
+            ></div>
+          </div>
+
+          {/* Step Counter */}
+          <p className="text-center text-gray-300 mb-4 text-sm">
+            Step {currentStep + 1} of {tutorial.steps.length}
+          </p>
+
+          {/* Main Content */}
+          <div className="bg-gray-800 bg-opacity-90 backdrop-blur-sm rounded-2xl shadow-xl p-8 mb-8 border border-gray-700">
+            {/* Visual Element */}
+            <div className="text-7xl text-center mb-6">{step.visual}</div>
+
+            {/* Step Heading */}
+            <h2 className="text-3xl font-bold text-white text-center mb-6">
+              {step.heading}
+            </h2>
+
+            {/* Step Content */}
+            <p className="text-lg text-gray-200 text-center leading-relaxed">
+              {step.content}
+            </p>
+          </div>
+
+          {/* Navigation Buttons */}
+          <div className="flex gap-3 mb-4">
+            <button
+              onClick={() => setCurrentStep(Math.max(0, currentStep - 1))}
+              disabled={currentStep === 0}
+              className="flex-1 bg-gray-700 bg-opacity-70 backdrop-blur-sm text-white py-4 rounded-lg font-bold text-lg disabled:opacity-50 hover:bg-gray-600 transition flex items-center justify-center gap-2 border border-gray-600"
+            >
+              <ChevronLeft size={24} /> Back
+            </button>
+
+            <button
+              onClick={() =>
+                setCurrentStep(
+                  Math.min(tutorial.steps.length - 1, currentStep + 1)
+                )
+              }
+              disabled={currentStep === tutorial.steps.length - 1}
+              className="flex-1 bg-green-500 text-white py-4 rounded-lg font-bold text-lg disabled:opacity-50 hover:bg-green-600 transition flex items-center justify-center gap-2"
+            >
+              Next <ChevronRight size={24} />
+            </button>
+          </div>
+
+          {/* Home Button */}
+          <button
+            onClick={() => {
+              setCurrentScreen('home');
+              setCurrentStep(0);
+            }}
+            className="w-full bg-blue-500 text-white py-3 rounded-lg font-bold text-lg hover:bg-blue-600 transition"
+          >
+            Back to Home
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="font-sans relative">
+      {/* Background Image with Animation */}
+      <div className="fixed inset-0 z-0 overflow-hidden">
+        <div 
+          className="w-full h-full bg-cover bg-center animate-slow-zoom"
+          style={{
+            backgroundImage: 'url(https://raw.githubusercontent.com/user-attachments/assets/your-uploaded-image.jpg)',
+            animation: 'slowZoom 20s ease-in-out infinite alternate'
+          }}
+        ></div>
+        <div className="absolute inset-0 bg-black opacity-75"></div>
+      </div>
+      
+      <style>{`
+        @keyframes slowZoom {
+          0% {
+            transform: scale(1);
+          }
+          100% {
+            transform: scale(1.1);
+          }
+        }
+      `}</style>
+
+      {/* Content */}
+      <div className="relative z-10">
+        {currentScreen === 'home' && renderHomeScreen()}
+        {currentScreen === 'videocall' && renderTutorialScreen('videocall')}
+        {currentScreen === 'scamsafety' && renderTutorialScreen('scamsafety')}
+        {currentScreen === 'electricity' && renderTutorialScreen('electricity')}
+      </div>
+    </div>
+  );
+}
